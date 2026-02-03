@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: #16213e;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+}
+
+.toolbar {
+    background-color: #0f3460;
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    border-bottom: 2px solid #e94560;
+}
+
+.toolbar-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toolbar-label {
+    color: #eee;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.player-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #2196F3;
+    background-color: #1a1a2e;
+    color: #2196F3;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.player-btn:hover {
+    background-color: #2196F3;
+    color: white;
+}
+
+.color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-btn:hover {
+    transform: scale(1.1);
+}
+
+.color-btn.active {
+    border-color: white;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.action-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    background-color: #e94560;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: #ff6b6b;
+    transform: translateY(-1px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.court-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #d2691e;
+    overflow: hidden;
+}
+
+#courtCanvas,
+#drawingCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#courtCanvas {
+    z-index: 1;
+}
+
+#drawingCanvas {
+    z-index: 2;
+}
+
+#playersContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.player {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: grab;
+    user-select: none;
+    pointer-events: auto;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    transform: translate(-50%, -50%);
+}
+
+.player:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.player:active {
+    cursor: grabbing;
+}
+
+.player.team-offense {
+    background-color: #2196F3;
+    color: white;
+    border: 3px solid #1565c0;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
+}
+
+.player.team-defense {
+    background-color: #F44336;
+    color: white;
+    border: 3px solid #c62828;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.4);
+}
+
+.player.dragging {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .toolbar {
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .toolbar-section {
+        gap: 5px;
+    }
+
+    .toolbar-label {
+        font-size: 12px;
+    }
+
+    .player-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+
+    .color-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+
+    .action-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .player {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}
